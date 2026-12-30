@@ -1,51 +1,27 @@
-# Advanced-Machine-Learning-for-E-commerce-Sales-Forecasting
+# E-commerce sales forecasting
 
-A public repository under [MALIKABDULLAHAWAN](https://github.com/MALIKABDULLAHAWAN)'s profile.
+A notebook that forecasts the daily quantity sold per product from 541,909 rows of online retail transactions, using CatBoost.
 
-## Category
-**Machine Learning & AI**
+## What the notebook does
 
-## Project Overview
-This repository contains code and resources for **Advanced Machine Learning for E commerce Sales Forecasting**. 
-It represents a structured project built using modern practices in **Machine Learning & AI**.
+1. Cleans the transactions: missing values, cancellations, unusual stock codes and outliers.
+2. Aggregates sales by product and day.
+3. Trains a CatBoost regressor on the log of the quantity, validating on the last weeks of the data rather than a random split.
+4. Tunes depth and regularisation with Bayesian optimisation (GPyOpt).
+5. Explains the model with SHAP.
+6. Adds product and calendar features and compares against the baseline.
 
-## Directory Structure & Key Files
-Below is a listing of the main files in this repository:
-- `Main.ipynb`
-- `README.md`
+## Results
 
-## Setup and Installation
+From the saved notebook outputs, on the held-out weeks:
 
-### Prerequisites
-Make sure you have the following installed on your local environment:
-- For Python/ML: Python 3.8+ (pip, virtualenv)
-- For Web/JS: Node.js 16+ & npm/yarn
-- For C++: g++ (supporting C++17 or later) or CMake
+| Model | CatBoost score (R²) | Median absolute error (units) |
+|---|---|---|
+| Baseline features | 0.21 | 4.8 |
+| With engineered features | 0.46 | 4.1 |
 
-### Quick Start Guide
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/MALIKABDULLAHAWAN/Advanced-Machine-Learning-for-E-commerce-Sales-Forecasting.git
-   cd Advanced-Machine-Learning-for-E-commerce-Sales-Forecasting
-   ```
+## Run it
 
-2. **Configure environment or dependencies:**
-   * **For Python:**
-     ```bash
-     python -m venv venv
-     source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-     if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-     ```
-   * **For Node.js / JavaScript:**
-     ```bash
-     npm install
-     ```
-   * **For C++ / CMake:**
-     ```bash
-     mkdir build && cd build
-     cmake ..
-     cmake --build .
-     ```
+Open `Main.ipynb` in Jupyter. The data file (`data.csv`) is not included, so place your own copy beside the notebook.
 
-## Continuous Integration
-This repository is configured with GitHub Actions to automatically run verification checks and builds on every pull request or push.
+Libraries: pandas, NumPy, CatBoost, scikit-learn, GPyOpt, SHAP, matplotlib, seaborn. The notebook sets `np.float = float` because it uses an older alias that current NumPy has removed.
